@@ -1,0 +1,816 @@
+/* --- SMOOTH SCROLL --- */
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- NEON ANIMATIONER --- */
+@keyframes neonPulse {
+    0% { text-shadow: 0 0 10px #ff0000; }
+    50% { text-shadow: 0 0 25px #ff0000; }
+    100% { text-shadow: 0 0 10px #ff0000; }
+}
+
+@keyframes neonBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@keyframes neonFade {
+    0% { text-shadow: 0 0 5px #ff0000; }
+    100% { text-shadow: 0 0 30px #ff0000; }
+}
+
+/* --- ANIMERET NEON BAGGRUND + RAMME --- */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+
+    /* Neon gradient baggrund */
+    background: linear-gradient(120deg, #000000, #1a0000, #330000, #1a0000, #000000);
+    background-size: 400% 400%;
+    animation: neonBackgroundMove 12s ease infinite;
+
+    /* Neon ramme rundt om hele siden */
+    border: 4px solid #ff0000;
+    animation: borderGlow 3s infinite;
+}
+
+/* Baggrunds-animation */
+@keyframes neonBackgroundMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Neon ramme glow */
+@keyframes borderGlow {
+    0% { box-shadow: 0 0 20px #ff0000 inset, 0 0 20px #ff0000; }
+    50% { box-shadow: 0 0 50px #ff0000 inset, 0 0 50px #ff0000; }
+    100% { box-shadow: 0 0 20px #ff0000 inset, 0 0 20px #ff0000; }
+}
+
+/* --- NEON PARTICLES I BAGGRUNDEN --- */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, rgba(255,0,0,0.4) 2px, transparent 2px),
+        radial-gradient(circle, rgba(255,0,0,0.3) 2px, transparent 2px),
+        radial-gradient(circle, rgba(255,0,0,0.2) 2px, transparent 2px);
+
+    background-size: 200px 200px, 300px 300px, 400px 400px;
+    animation: particlesMove 20s linear infinite;
+}
+
+@keyframes particlesMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 20%, rgba(255,0,0,0.12), transparent 60%);
+    animation: fogMove 12s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes fogMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(20px); }
+}
+
+
+
+/* --- NAVIGATION --- */
+
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 30px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+    border-bottom: 2px solid #ff0000;
+    box-shadow: 0 0 20px #ff0000;
+}
+
+.nav-logo {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #ff0000;
+    text-shadow: 0 0 15px #ff0000;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #ff0000;
+    text-decoration: none;
+    font-size: 1.15rem;
+    font-weight: bold;
+    transition: 0.2s;
+    position: relative;
+}
+
+/* Neon underline hover */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: #ff0000;
+    box-shadow: 0 0 10px #ff0000;
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* --- MOBILE MENU --- */
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    width: 28px;
+    height: 3px;
+    background: #ff0000;
+    box-shadow: 0 0 10px #ff0000;
+    transition: 0.3s;
+}
+
+@media (max-width: 850px) {
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100%;
+        width: 240px;
+        background: rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(6px);
+        flex-direction: column;
+        padding-top: 100px;
+        gap: 25px;
+        transition: 0.4s;
+        border-left: 2px solid #ff0000;
+        box-shadow: 0 0 20px #ff0000;
+    }
+
+    .nav-links a {
+        font-size: 1.3rem;
+        text-align: center;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-links.open {
+        right: 0;
+    }
+}
+
+/* --- HERO --- */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: #000;
+    border-bottom: 2px solid #ff0000;
+    box-shadow: 0 0 20px #ff0000;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    animation: neonPulse 2s infinite;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    animation: neonBlink 4s infinite;
+}
+
+/* --- BUTTON --- */
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #ff0000;
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+    box-shadow: 0 0 15px #ff0000;
+    animation: neonButtonPulse 2s infinite;
+    transition: 0.2s;
+}
+
+@keyframes neonButtonPulse {
+    0% { box-shadow: 0 0 10px #ff0000; }
+    50% { box-shadow: 0 0 25px #ff0000; }
+    100% { box-shadow: 0 0 10px #ff0000; }
+}
+
+.btn:hover {
+    background: #ff4d4d;
+    box-shadow: 0 0 30px #ff0000;
+    transform: scale(1.05);
+}
+
+/* --- ABOUT ME --- */
+
+.about-me {
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.about-me-container {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center; /* centrér indholdet */
+    flex-wrap: wrap;
+}
+
+.about-me-image img {
+    width: 150px;   /* halv størrelse */
+    height: 150px;  /* halv størrelse */
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid #ff0000;
+    box-shadow: 0 0 25px #ff0000;
+}
+
+
+.about-facts {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+/* --- FEATURED CLIPS --- */
+
+.featured-clips {
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.clips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.clip {
+    cursor: pointer;
+    border: 2px solid #ff0000;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 20px #ff0000;
+    transition: 0.2s;
+}
+
+.clip:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px #ff0000;
+}
+
+/* --- POPUP --- */
+
+.clip-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.clip-popup-content {
+    position: relative;
+    width: 80%;
+    max-width: 800px;
+    border: 3px solid #ff0000;
+    box-shadow: 0 0 40px #ff0000;
+    border-radius: 10px;
+}
+
+.clip-popup iframe {
+    width: 100%;
+    height: 450px;
+    border-radius: 10px;
+}
+
+#closePopup {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    font-size: 3rem;
+    cursor: pointer;
+    color: #ff0000;
+    text-shadow: 0 0 20px #ff0000;
+}
+
+/* --- TWITCH --- */
+
+.twitch {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.twitch-embed iframe {
+    border: 2px solid #ff0000;
+    box-shadow: 0 0 20px #ff0000;
+}
+
+/* --- SOCIALS --- */
+
+.social-links {
+    display: flex;
+    justify-content: center; /* centrér links */
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.social-links a {
+    color: #ff0000;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.social-links a:hover {
+    color: #ff4d4d;
+    text-shadow: 0 0 20px #ff0000;
+}
+
+/* --- CONTACT --- */
+
+.contact {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* --- FOOTER --- */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #0a0a0a;
+    border-top: 2px solid #ff0000;
+    box-shadow: 0 0 20px #ff0000;
+}
+
+/* --- CURSOR GLOW --- */
+
+.cursor-glow {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle, rgba(255,0,0,0.9) 0%, rgba(255,0,0,0.2) 60%, transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    filter: blur(4px);
+    animation: cursorFade 0.4s linear forwards;
+}
+
+@keyframes cursorFade {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    to { opacity: 0; transform: translate(-50%, -50%) scale(2); }
+}
+
+/* --- CLICK EXPLOSION --- */
+
+.click-explosion {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, rgba(255,0,0,1) 0%, rgba(255,0,0,0.4) 60%, transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    animation: explosionFade 0.5s ease-out forwards;
+}
+
+@keyframes explosionFade {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(2px); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(4); filter: blur(6px); }
+}
+
+/* --- BULLET IMPACT --- */
+
+.bullet-hole {
+    position: fixed;
+    width: 28px;
+    height: 28px;
+    background: url('https://i.imgur.com/8YQFQ0F.png') center/contain no-repeat;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    opacity: 1;
+    filter: drop-shadow(0 0 6px #ff0000);
+    animation: bulletFade 2s ease-out forwards;
+}
+
+@keyframes bulletFade {
+    0% { opacity: 1; filter: drop-shadow(0 0 10px #ff0000); }
+    100% { opacity: 0; filter: drop-shadow(0 0 0px #ff0000); }
+}
+
+#socials {
+    text-align: center;
+}
+
+/* --- SOCIALS SEKTION --- */
+
+#socials {
+    text-align: center;
+    margin-top: 60px;
+}
+
+#socials h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    color: #ffffff;
+    text-shadow: 0 0 20px #ff0000;
+}
+
+/* Ikonerne */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 20px;
+}
+
+.social-icons .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon {
+    font-size: 4.5rem; /* store ikoner som på billedet */
+    color: #ff0000;
+    text-shadow: 0 0 20px #ff0000;
+    transition: 0.25s ease;
+    vertical-align: middle;
+}
+
+.icon i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1; /* Ens højde */
+}
+
+/* Hover glow effekter */
+.icon:hover {
+    transform: scale(1.25);
+}
+
+/* Twitch lilla glow */
+.icon.twitch:hover {
+    color: #9146FF;
+    text-shadow: 0 0 25px #9146FF, 0 0 45px #9146FF;
+}
+
+/* TikTok blå/pink glow */
+.icon.tiktok:hover {
+    color: #00f2ea;
+    text-shadow: 0 0 25px #00f2ea, 0 0 45px #ff0050;
+}
+
+/* YouTube rød glow */
+.icon.youtube:hover {
+    color: #ff0000;
+    text-shadow: 0 0 25px #ff0000, 0 0 45px #ff0000;
+}
+#socials h2 {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+#socials h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 3px;
+    background: #ff0000;
+    box-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000;
+    border-radius: 2px;
+}
+
+/* Fjern underline-effekt fra social-ikoner */
+.social-icons a::after {
+    display: none !important;
+}
+
+.social-icons a {
+    text-decoration: none !important;
+}
+
+/* Neon follow arrow */
+.follow-arrow {
+    font-size: 2.2rem;
+    margin-top: -10px;
+    color: #ff0000;
+    text-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000;
+    animation: arrowBlink 1.4s infinite ease-in-out;
+}
+
+/* Blink animation */
+@keyframes arrowBlink {
+    0% { opacity: 0.2; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(6px); }
+    100% { opacity: 0.2; transform: translateY(0); }
+}
+
+/* --- INTRO SCREEN --- */
+#intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999;
+    animation: introFadeOut 2s forwards;
+    animation-delay: 1.8s; /* hvor længe introen vises */
+}
+
+.intro-logo {
+    font-size: 4rem;
+    color: #ff0000;
+    text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+    animation: introPulse 1.8s ease-out;
+}
+
+/* Neon pulse */
+@keyframes introPulse {
+    0% { opacity: 0; transform: scale(0.7); }
+    40% { opacity: 1; transform: scale(1.05); }
+    70% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0.8; }
+}
+
+/* Fade out */
+@keyframes introFadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+}
+/* --- SETUP / GEAR SEKTION --- */
+
+.setup {
+    padding: 80px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.setup h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #ffffff;
+    text-shadow: 0 0 20px #ff0000;
+    position: relative;
+}
+
+/* Neon linje under overskriften */
+.setup h2::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 3px;
+    background: #ff0000;
+    box-shadow: 0 0 15px #ff0000;
+    border-radius: 2px;
+}
+
+.setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.setup-item {
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid #ff0000;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 0 15px #ff0000;
+    transition: 0.25s ease;
+}
+
+.setup-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 30px #ff0000;
+}
+
+.setup-item i {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+    color: #ff0000;
+    text-shadow: 0 0 15px #ff0000;
+}
+
+.setup-item h3 {
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+}
+
+.setup-item p {
+    color: #dddddd;
+    font-size: 1rem;
+}
+
+/* --- NEWSLETTER / JOIN THE COMMUNITY --- */
+
+.newsletter {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.newsletter h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #fff;
+    text-shadow: 0 0 20px #ff0000;
+}
+
+.newsletter p {
+    color: #cccccc;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+.newsletter-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.newsletter-form input {
+    padding: 12px 18px;
+    width: 260px;
+    border: 2px solid #ff0000;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border-radius: 6px;
+    outline: none;
+    box-shadow: 0 0 12px #ff0000;
+    transition: 0.25s ease;
+}
+
+.newsletter-form input:focus {
+    box-shadow: 0 0 20px #ff0000;
+}
+
+.newsletter-form button {
+    padding: 12px 25px;
+    background: #ff0000;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff0000;
+    transition: 0.25s ease;
+}
+
+.newsletter-form button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #ff0000;
+}
+
+.newsletter-small {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* --- NEON KONTAKT BOKS --- */
+
+.contact-box {
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 40px 30px;
+    text-align: center;
+
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid #ff0000;
+    border-radius: 12px;
+
+    box-shadow: 0 0 20px #ff0000;
+    transition: 0.3s ease;
+}
+
+/* Hover effekt (valgfrit, men ser sygt clean ud) */
+.contact-box:hover {
+    box-shadow: 0 0 35px #ff0000, 0 0 60px #ff0000;
+    transform: translateY(-4px);
+}
+
+.contact-box h2 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    color: #fff;
+    text-shadow: 0 0 15px #ff0000;
+}
+
+.contact-box a {
+    color: #ff0000;
+    font-size: 1.2rem;
+    text-shadow: 0 0 10px #ff0000;
+    text-decoration: none;
+}
+
+.contact-box a:hover {
+    text-shadow: 0 0 20px #ff0000;
+}
+
+/* Neon ikon ved kontakt-email */
+.contact-icon {
+    color: #ff0000;
+    margin-right: 8px;
+    font-size: 1.3rem;
+text-shadow: 0 0 2px #ff0000;
+    vertical-align: middle;
+    transition: 0.25s ease;
+}
+
+/* Hover effekt (ikon gløder mere) */
+.contact-box:hover .contact-icon {
+text-shadow: 0 0 8px #ff0000;
+}
+
+/* Gør alle sektionstitler ens */
+.section-title {
+    font-size: 2.5rem;
+    text-shadow: 0 0 20px #ff0000;
+    color: #fff;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    text-shadow: 0 0 20px #ff0000;
+    color: #fff;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+
+
+
+
+
+
+
